@@ -1,3 +1,8 @@
+## 2.1.2+1
+
+### Documentation
+* Improved README
+
 ## 2.1.2
 
 ### Chores

@@ -1,14 +1,13 @@
 # sliding_up_panel_custom
-[![pub package](https://img.shields.io/pub/v/sliding_up_panel_custom.svg)](https://pub.dartlang.org/packages/sliding_up_panel_custom)
+[![pub package](https://img.shields.io/pub/v/sliding_up_panel_custom.svg)](https://pub.dev/packages/sliding_up_panel_custom)
 [![GitHub Stars](https://img.shields.io/github/stars/SiKirillo/sliding_up_panel_custom.svg?logo=github)](https://github.com/SiKirillo/sliding_up_panel_custom)
 [![Platform](https://img.shields.io/badge/platform-android%20|%20ios-green.svg)](https://img.shields.io/badge/platform-Android%20%7C%20iOS-green.svg)
 
-**IMPORTANT:** This is a fork of [this](https://github.com/akshathjain/sliding_up_panel) with some new features. The goal is to keep it up to date with Dart language changes. If you have any suggestions for improvement, I will be glad to see you in pull requests.
+**IMPORTANT:** This is a fork of [akshathjain/sliding_up_panel](https://github.com/akshathjain/sliding_up_panel) with extra features. The goal is to keep it up to date with Dart/Flutter changes. Suggestions and PRs are welcome.
 
 A draggable Flutter widget that makes implementing a SlidingUpPanel much easier! Based on the Material Design bottom sheet component, this widget works on both Android & iOS.
 
 <p>
-  <img width="205px" alt="Example" src="https://raw.githubusercontent.com/SiKirillo/sliding_up_panel_custom/master/assets/example.gif"/>
   <img width="220px" alt="Example App Closed" src="https://raw.githubusercontent.com/SiKirillo/sliding_up_panel_custom/master/assets/exampleclosed.png"/>
   <img width="220px" alt="Example App Open" src="https://raw.githubusercontent.com/SiKirillo/sliding_up_panel_custom/master/assets/exampleopen.png"/>
 </p>
@@ -16,18 +15,28 @@ A draggable Flutter widget that makes implementing a SlidingUpPanel much easier!
 <br>
 
 ## Differences
-Main differences from the previous [sliding_up_panel](https://pub.dev/packages/sliding_up_panel) version:
-- PanelController notify listener
-- You can change the max height of the panel
-- onAttached callback
-- onPanelMaxHeightUpdated callback
+
+Compared to [sliding_up_panel](https://pub.dev/packages/sliding_up_panel):
+
+| Feature | Description |
+|---------|-------------|
+| **`PanelController` as `ChangeNotifier`** | Listen to panel position/state changes with `addListener` (useful for syncing FABs, overlays, etc.). |
+| **Dynamic max height** | Change panel height at runtime via `PanelController.maxHeight`, `open(maxHeight:)`, or `animatePanelToMaxHeight()`. |
+| **`onPanelMaxHeightUpdated`** | Callback when max height changes during animation/update. |
+| **`onAttached`** | Fires once the controller is attached to a `SlidingUpPanel` instance. |
+| **`SlidingUpPanelOptions`** | Panel knobs (`min`/`max` height, backdrop, parallax, snap point, …) live in one options object instead of a long constructor. |
 
 ## Installing
+
 Add the following to your `pubspec.yaml` file:
+
 ```yaml
 dependencies:
-  sliding_up_panel: ^2.1.1+1
+  sliding_up_panel_custom: ^2.1.2
 ```
 
 ## How to use
-Visit [this](https://pub.dev/packages/sliding_up_panel) to see detailed information on how to use this plugin
+
+Basic usage matches upstream [sliding_up_panel](https://pub.dev/packages/sliding_up_panel). In this fork, pass configuration through `options: SlidingUpPanelOptions(...)`, and use the controller APIs above for dynamic height and listeners.
+
+See `example/lib/main.dart` for a full demo (map + expandable panel).
