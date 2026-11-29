@@ -32,7 +32,7 @@ Add the following to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  sliding_up_panel_custom: ^2.1.2
+  sliding_up_panel_custom: ^2.1.2+1
 ```
 
 ## How to use
