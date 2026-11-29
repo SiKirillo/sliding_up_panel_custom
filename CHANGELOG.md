@@ -1,7 +1,16 @@
+## 2.1.2
+
+### Chores
+* Modernized example Android toolchain for Flutter 3.47+
+* Bumped example iOS deployment target to 15.0 and added Podfile
+* Replaced broken Wikimedia map tiles with OpenStreetMap in the example app
+* Added `agents.md` project map for developers and AI assistants
+
 ## 2.1.1+1
 
 ### Features
 * Added maxHeight setter
+
 
 ## 2.1.1
 

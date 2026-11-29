@@ -8,3 +8,5 @@ analyzer:
   errors:
     unnecessary_library_name: ignore
     use_build_context_synchronously: false
+  exclude:
+    - build/**

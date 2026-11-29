@@ -7,13 +7,29 @@ import 'dart:math';
 import 'package:flutter/physics.dart';
 
 enum SlideDirection {
-  UP,
-  DOWN,
+  up,
+  down;
+
+  @Deprecated('Use SlideDirection.up instead')
+  // ignore: non_constant_identifier_names
+  static SlideDirection get UP => up;
+
+  @Deprecated('Use SlideDirection.down instead')
+  // ignore: non_constant_identifier_names
+  static SlideDirection get DOWN => down;
 }
 
 enum PanelState {
-  OPEN,
-  CLOSED,
+  open,
+  closed;
+
+  @Deprecated('Use PanelState.open instead')
+  // ignore: non_constant_identifier_names
+  static PanelState get OPEN => open;
+
+  @Deprecated('Use PanelState.closed instead')
+  // ignore: non_constant_identifier_names
+  static PanelState get CLOSED => closed;
 }
 
 class SlidingUpPanel extends StatefulWidget {
@@ -111,6 +127,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
   final VelocityTracker _vt = VelocityTracker.withKind(PointerDeviceKind.touch);
 
   final _sliderKey = GlobalKey();
+  StateSetter? _sliderSetState;
   bool _isPanelVisible = true;
 
   @override
@@ -120,7 +137,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
     _ac = AnimationController(
         vsync: this,
         duration: const Duration(milliseconds: 300),
-        value: widget.options.defaultPanelState == PanelState.CLOSED
+        value: widget.options.defaultPanelState == PanelState.closed
             ? 0.0
             : 1.0 // set the default panel state (i.e. set initial value of _ac)
         )
@@ -143,7 +160,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
         }
 
         // notify listeners when the panel is sliding
-        widget.controller?.notifyListeners();
+        widget.controller?._notifyListeners();
       });
 
     // prevent the panel content from being scrolled only if the widget is
@@ -167,7 +184,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
     return LayoutBuilder(
       builder: (context, constraints) {
         return Stack(
-          alignment: widget.options.slideDirection == SlideDirection.UP
+          alignment: widget.options.slideDirection == SlideDirection.up
               ? Alignment.bottomCenter
               : Alignment.topCenter,
           children: <Widget>[
@@ -196,7 +213,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                     onVerticalDragEnd: widget.options.backdropTapClosesPanel
                         ? (details) {
                             // only trigger a close if the drag is towards panel close position
-                            if ((widget.options.slideDirection == SlideDirection.UP ? 1 : -1) * details.velocity.pixelsPerSecond.dy > 0) _close();
+                            if ((widget.options.slideDirection == SlideDirection.up ? 1 : -1) * details.velocity.pixelsPerSecond.dy > 0) _close();
                           }
                         : null,
                     onTap: widget.options.backdropTapClosesPanel ? () => _close() : null,
@@ -211,7 +228,9 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                           // if a color exists, then touch events won't go through
                           color: _ac.value == 0.0
                               ? null
-                              : widget.options.backdropColor.withOpacity(widget.options.backdropOpacity * _ac.value),
+                              : widget.options.backdropColor.withValues(
+                                  alpha: widget.options.backdropOpacity * _ac.value,
+                                ),
                         );
                       },
                     ),
@@ -223,7 +242,8 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                 : _gestureHandler(
                     child: StatefulBuilder(
                       key: _sliderKey,
-                      builder: (context, state) {
+                      builder: (context, setState) {
+                        _sliderSetState = setState;
                         return AnimatedBuilder(
                           animation: _ac,
                           builder: (context, child) {
@@ -246,10 +266,10 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                             children: <Widget>[
                               // open panel
                               Positioned(
-                                top: widget.options.slideDirection == SlideDirection.UP
+                                top: widget.options.slideDirection == SlideDirection.up
                                     ? 0.0
                                     : null,
-                                bottom: widget.options.slideDirection == SlideDirection.DOWN
+                                bottom: widget.options.slideDirection == SlideDirection.down
                                     ? 0.0
                                     : null,
                                 width: constraints.maxWidth - (widget.options.margin != null ? widget.options.margin!.horizontal : 0) - (widget.options.padding != null ? widget.options.padding!.horizontal : 0),
@@ -262,10 +282,10 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                               // header
                               widget.header != null
                                   ? Positioned(
-                                      top: widget.options.slideDirection == SlideDirection.UP
+                                      top: widget.options.slideDirection == SlideDirection.up
                                           ? 0.0
                                           : null,
-                                      bottom: widget.options.slideDirection == SlideDirection.DOWN
+                                      bottom: widget.options.slideDirection == SlideDirection.down
                                           ? 0.0
                                           : null,
                                       child: widget.header ?? SizedBox(),
@@ -275,10 +295,10 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
                               // footer
                               widget.footer != null
                                   ? Positioned(
-                                      top: widget.options.slideDirection == SlideDirection.UP
+                                      top: widget.options.slideDirection == SlideDirection.up
                                           ? null
                                           : 0.0,
-                                      bottom: widget.options.slideDirection == SlideDirection.DOWN
+                                      bottom: widget.options.slideDirection == SlideDirection.down
                                           ? null
                                           : 0.0,
                                       child: widget.footer ?? SizedBox())
@@ -286,10 +306,10 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
 
                               // collapsed panel
                               Positioned(
-                                top: widget.options.slideDirection == SlideDirection.UP
+                                top: widget.options.slideDirection == SlideDirection.up
                                     ? 0.0
                                     : null,
-                                bottom: widget.options.slideDirection == SlideDirection.DOWN
+                                bottom: widget.options.slideDirection == SlideDirection.down
                                     ? 0.0
                                     : null,
                                 width: constraints.maxWidth - (widget.options.margin != null ? widget.options.margin!.horizontal : 0) - (widget.options.padding != null ? widget.options.padding!.horizontal : 0),
@@ -322,7 +342,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
   }
 
   double _getParallax() {
-    if (widget.options.slideDirection == SlideDirection.UP) {
+    if (widget.options.slideDirection == SlideDirection.up) {
       return -_ac.value * (_maxHeight - widget.options.initialMinHeight) * widget.options.parallaxOffset;
     } else {
       return _ac.value * (_maxHeight - widget.options.initialMinHeight) * widget.options.parallaxOffset;
@@ -370,7 +390,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
 
     // only slide the panel if scrolling is not enabled
     if (!_scrollingEnabled) {
-      if (widget.options.slideDirection == SlideDirection.UP) {
+      if (widget.options.slideDirection == SlideDirection.up) {
         _ac.value -= dy / (_maxHeight - widget.options.initialMinHeight);
       } else {
         _ac.value += dy / (_maxHeight - widget.options.initialMinHeight);
@@ -410,7 +430,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
     double visualVelocity = -v.pixelsPerSecond.dy / (_maxHeight - widget.options.initialMinHeight);
 
     // reverse visual velocity to account for slide direction
-    if (widget.options.slideDirection == SlideDirection.DOWN) {
+    if (widget.options.slideDirection == SlideDirection.down) {
       visualVelocity = -visualVelocity;
     }
 
@@ -542,7 +562,7 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
       });
 
       if (widget.onPanelMaxHeightUpdated != null && !_isPanelClosed) widget.onPanelMaxHeightUpdated!(_maxHeight);
-      widget.controller?.notifyListeners();
+      widget.controller?._notifyListeners();
     });
 
     animation.addStatusListener((status) {
@@ -586,6 +606,10 @@ class _SlidingUpPanelState extends State<SlidingUpPanel> with TickerProviderStat
   // returns whether or not the
   // panel is shown/hidden
   bool get _isPanelShown => _isPanelVisible;
+
+  void _rebuildSlider() {
+    _sliderSetState?.call(() {});
+  }
 }
 
 class PanelController with ChangeNotifier {
@@ -596,6 +620,10 @@ class PanelController with ChangeNotifier {
     if (onAttached != null) {
       onAttached();
     }
+  }
+
+  void _notifyListeners() {
+    notifyListeners();
   }
 
   /// Determine if the panelController is attached to an instance
@@ -625,7 +653,7 @@ class PanelController with ChangeNotifier {
     }
 
     if (hasChanges) {
-      _panelState!._sliderKey.currentState?.setState(() {});
+      _panelState!._rebuildSlider();
     }
 
     return _panelState!._open();
@@ -718,7 +746,7 @@ class PanelController with ChangeNotifier {
     assert(isAttached, "PanelController must be attached to a SlidingUpPanel");
     assert(0.0 <= value);
     _panelState!._maxHeight = value;
-    _panelState!._sliderKey.currentState?.setState(() {});
+    _panelState!._rebuildSlider();
   }
 
   /// Gets the current panel max height.
@@ -830,15 +858,15 @@ class SlidingUpPanelOptions {
   /// the panel up and down. Defaults to true.
   final bool isDraggable;
 
-  /// Either SlideDirection.UP or SlideDirection.DOWN. Indicates which way
-  /// the panel should slide. Defaults to UP. If set to DOWN, the panel attaches
-  /// itself to the top of the screen and is fully opened when the user swipes
-  /// down on the panel.
+  /// Either [SlideDirection.up] or [SlideDirection.down]. Indicates which way
+  /// the panel should slide. Defaults to [SlideDirection.up]. If set to
+  /// [SlideDirection.down], the panel attaches itself to the top of the screen
+  /// and is fully opened when the user swipes down on the panel.
   final SlideDirection slideDirection;
 
-  /// The default state of the panel; either PanelState.OPEN or PanelState.CLOSED.
-  /// This value defaults to PanelState.CLOSED which indicates that the panel is
-  /// in the closed position and must be opened. PanelState.OPEN indicates that
+  /// The default state of the panel; either PanelState.open or PanelState.closed.
+  /// This value defaults to PanelState.closed which indicates that the panel is
+  /// in the closed position and must be opened. PanelState.open indicates that
   /// by default the Panel is open and must be swiped closed by the user.
   final PanelState defaultPanelState;
 
@@ -866,8 +894,8 @@ class SlidingUpPanelOptions {
     this.parallaxEnabled = false,
     this.parallaxOffset = 0.1,
     this.isDraggable = true,
-    this.slideDirection = SlideDirection.UP,
-    this.defaultPanelState = PanelState.CLOSED,
+    this.slideDirection = SlideDirection.up,
+    this.defaultPanelState = PanelState.closed,
   })  : assert(0 <= backdropOpacity && backdropOpacity <= 1.0),
         assert(snapPoint == null || 0 < snapPoint && snapPoint < 1.0);
 }

@@ -314,7 +314,9 @@ class _HomePageState extends State<HomePage> {
       ),
       children: [
         TileLayer(
-          urlTemplate: "https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png",
+          // Wikimedia OSM tiles return 403 for third-party apps.
+          urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          userAgentPackageName: 'com.example.example',
         ),
         MarkerLayer(
           markers: [
