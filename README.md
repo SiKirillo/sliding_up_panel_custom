@@ -1,7 +1,8 @@
 # sliding_up_panel_custom
 [![pub package](https://img.shields.io/pub/v/sliding_up_panel_custom.svg)](https://pub.dev/packages/sliding_up_panel_custom)
 [![GitHub Stars](https://img.shields.io/github/stars/SiKirillo/sliding_up_panel_custom.svg?logo=github)](https://github.com/SiKirillo/sliding_up_panel_custom)
-[![Platform](https://img.shields.io/badge/platform-android%20|%20ios-green.svg)](https://img.shields.io/badge/platform-Android%20%7C%20iOS-green.svg)
+[![likes](https://img.shields.io/pub/likes/sliding_up_panel_custom.svg)](https://pub.dev/packages/sliding_up_panel_custom/score)
+[![points](https://img.shields.io/pub/points/sliding_up_panel_custom.svg)](https://pub.dev/packages/sliding_up_panel_custom/score)
 
 **IMPORTANT:** This is a fork of [akshathjain/sliding_up_panel](https://github.com/akshathjain/sliding_up_panel) with extra features. The goal is to keep it up to date with Dart/Flutter changes. Suggestions and PRs are welcome.
 
