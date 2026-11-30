@@ -25,18 +25,28 @@ Compared to [sliding_up_panel](https://pub.dev/packages/sliding_up_panel):
 | **`onPanelMaxHeightUpdated`** | Callback when max height changes during animation/update. |
 | **`onAttached`** | Fires once the controller is attached to a `SlidingUpPanel` instance. |
 | **`SlidingUpPanelOptions`** | Panel knobs (`min`/`max` height, backdrop, parallax, snap point, …) live in one options object instead of a long constructor. |
+| **`material_ui`** | Uses standalone [`material_ui`](https://pub.dev/packages/material_ui) instead of deprecated `package:flutter/material.dart` (Flutter 3.47+). |
 
 ## Installing
 
-Add the following to your `pubspec.yaml` file:
+Requires Flutter **>=3.47.0**. Add the following to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  sliding_up_panel_custom: ^2.1.2+1
+  sliding_up_panel_custom: ^2.1.3
+```
+
+If your app still imports `package:flutter/material.dart`, migrate with:
+
+```bash
+flutter pub add material_ui
+dart fix --apply --code=migrate_design_widgets
 ```
 
 ## How to use
 
 Basic usage matches upstream [sliding_up_panel](https://pub.dev/packages/sliding_up_panel). In this fork, pass configuration through `options: SlidingUpPanelOptions(...)`, and use the controller APIs above for dynamic height and listeners.
+
+Import UI widgets from `package:material_ui/material_ui.dart` (or keep using this package, which already depends on it).
 
 See `example/lib/main.dart` for a full demo (map + expandable panel).

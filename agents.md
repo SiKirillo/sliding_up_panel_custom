@@ -9,6 +9,7 @@ Project map for developers and AI coding assistants.
 - Fork of [akshathjain/sliding_up_panel](https://github.com/akshathjain/sliding_up_panel) with extra features (see README Differences)
 - No native plugins — only Flutter/Dart; Android/iOS folders live under `example/` for the demo app
 - Target Flutter **3.47.9** (Dart 3.13.7) · package version in root `pubspec.yaml`
+- UI via **`package:material_ui`** (not deprecated `package:flutter/material.dart`)
 
 ### Fork extras vs upstream
 

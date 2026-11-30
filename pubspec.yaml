@@ -1,14 +1,17 @@
 name: sliding_up_panel_custom
 description: "A draggable Flutter widget that makes implementing a SlidingUpPanel much easier!"
-version: 2.1.2+1
+version: 2.1.3
 homepage: https://github.com/SiKirillo/sliding_up_panel_custom
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
   flutter:
     sdk: flutter
+
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:

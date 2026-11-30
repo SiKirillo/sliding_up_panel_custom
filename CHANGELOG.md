@@ -1,3 +1,12 @@
+## 2.1.3
+
+### Features
+* Migrated from deprecated `package:flutter/material.dart` to `package:material_ui/material_ui.dart`
+* Requires Flutter **>=3.47.0** / Dart **>=3.13.0**
+
+### Documentation
+* Updated README for the Material UI migration and install version
+
 ## 2.1.2+1
 
 ### Documentation
